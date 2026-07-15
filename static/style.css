@@ -1,0 +1,217 @@
+/* =================================================================
+   style.css
+   -----------------------------------------------------------------
+   Tema visual: medical/clinical modern — biru gelap, aksen merah
+   muda untuk indikator risiko, hijau untuk aman.
+   ================================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+  --bg-primary: #0d1321;
+  --bg-secondary: #151c2e;
+  --bg-elevated: #1c2438;
+  --text-primary: #eef1f7;
+  --text-secondary: #9aa4bb;
+  --text-tertiary: #6b7592;
+  --accent-blue: #4f8cf4;
+  --accent-safe: #3ecf8e;
+  --accent-safe-bg: #123322;
+  --accent-risk: #f0594f;
+  --accent-risk-bg: #331615;
+  --border-color: #2a3350;
+  --border-soft: #1d2540;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ---------- 2. RESET ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin-bottom: 8px; }
+
+.section-sub { color: var(--text-secondary); margin-bottom: 32px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. HEADER ---------- */
+.site-header {
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky;
+  top: 0;
+  background: rgba(13, 19, 33, 0.92);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+.header-inner { display: flex; align-items: center; height: 64px; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; }
+.logo-mark { color: var(--accent-risk); }
+
+/* ---------- 4. HERO ---------- */
+.hero { padding: 64px 0 48px; }
+.hero-inner { max-width: 680px; }
+.hero-sub { color: var(--text-secondary); margin-top: 16px; }
+
+/* ---------- 5. FORM SECTION ---------- */
+.form-section {
+  padding: 56px 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
+}
+
+.field--full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 14px; font-weight: 500; }
+
+.field input, .field select {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.field input::placeholder { color: var(--text-tertiary); }
+.field input:focus, .field select:focus { border-color: var(--accent-blue); }
+
+/* ---------- 6. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 26px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary { background: var(--accent-blue); color: #fff; }
+.btn-primary:hover { transform: translateY(-1px); background: #6a9ef7; }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+.btn-secondary:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+.btn-submit { width: 100%; margin-top: 28px; letter-spacing: 0.04em; }
+
+/* ---------- 7. LOADING ---------- */
+.loading-section { padding: 56px 0; }
+.loading-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  color: var(--text-secondary); font-family: var(--font-mono); font-size: 14px;
+}
+
+.loader {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-blue);
+  animation: spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader { animation: none; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 8. ERROR BOX ---------- */
+.error-section { padding: 24px 0 56px; }
+.error-box {
+  background: var(--accent-risk-bg);
+  border: 1px solid var(--accent-risk);
+  border-radius: 10px;
+  padding: 24px;
+}
+.error-title { font-weight: 600; color: var(--accent-risk); margin-bottom: 6px; }
+.error-message { color: var(--text-secondary); margin-bottom: 16px; font-size: 14px; }
+
+/* ---------- 9. HASIL PREDIKSI ---------- */
+.result-section { padding: 56px 0 72px; }
+
+.result-card {
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  text-align: center;
+}
+
+.result-card.is-safe { border-color: var(--accent-safe); background: linear-gradient(180deg, var(--accent-safe-bg) 0%, var(--bg-secondary) 160px); }
+.result-card.is-risk { border-color: var(--accent-risk); background: linear-gradient(180deg, var(--accent-risk-bg) 0%, var(--bg-secondary) 160px); }
+
+.result-status { font-size: 2.4rem; margin-bottom: 6px; }
+.result-label {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+.is-safe .result-label { color: var(--accent-safe); }
+.is-risk .result-label { color: var(--accent-risk); }
+
+.result-probs { display: flex; flex-direction: column; gap: 16px; text-align: left; max-width: 420px; margin: 0 auto; }
+
+.prob-item { display: grid; grid-template-columns: 1fr 2fr auto; align-items: center; gap: 12px; font-size: 13.5px; }
+.prob-item span { color: var(--text-secondary); }
+.prob-item b { font-family: var(--font-mono); }
+
+.prob-bar { background: var(--bg-elevated); border-radius: 999px; height: 8px; overflow: hidden; }
+.prob-fill { height: 100%; border-radius: 999px; width: 0%; transition: width 0.6s ease; }
+.prob-fill--safe { background: var(--accent-safe); }
+.prob-fill--risk { background: var(--accent-risk); }
+
+.result-disclaimer {
+  margin-top: 28px;
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- 10. FOOTER ---------- */
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 24px 0;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+/* ---------- 11. RESPONSIVE ---------- */
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .prob-item { grid-template-columns: 1fr; gap: 4px; }
+}
